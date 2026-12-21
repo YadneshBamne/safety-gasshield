@@ -12,30 +12,41 @@ import { VIEWS, track } from './data'
 const PAGES = { home: HomePage, about: AboutPage, legacy: LegacyPage, products: ProductsPage, contact: ContactPage }
 const REVEAL = '.sec h2,.sec .sub,.grid>*,.cat>*,.dd>*,.logos>*,.tl>*,.photo,.split>div:not(.photo)>:not(h2),form,.ok'
 
-// "#brochure" is an anchor inside the products page, not a page of its own.
-const readHash = () => {
-  const h = (location.hash || '#home').slice(1)
+// "/brochure" is an anchor inside the products page, not a page of its own.
+const readPath = () => {
+  const h = location.pathname.replace(/^\/|\/$/g, '') || 'home'
   if (h === 'brochure') return { view: 'products', anchor: 'brochure' }
   return { view: VIEWS.includes(h) ? h : 'home', anchor: null }
 }
 
 export default function App() {
-  const [{ view, anchor }, setRoute] = useState(readHash)
+  const [{ view, anchor }, setRoute] = useState(readPath)
   const [menuOpen, setMenuOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
-    const onHash = () => { setRoute(readHash()); setMenuOpen(false) }
+    const onPop = () => { setRoute(readPath()); setMenuOpen(false) }
+    // Client-side navigation for internal links (no full page reload, no #).
+    const onClick = (e) => {
+      const a = e.target.closest?.('a')
+      const href = a?.getAttribute('href')
+      if (!href || !href.startsWith('/') || a.target || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return
+      e.preventDefault()
+      if (href !== location.pathname) history.pushState({}, '', href)
+      onPop()
+    }
     const onScroll = () => setScrolled(window.scrollY > 8)
     const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
     const mq = matchMedia('(min-width:900px)')
     const onMq = (m) => m.matches && setMenuOpen(false)
-    addEventListener('hashchange', onHash)
+    addEventListener('popstate', onPop)
+    addEventListener('click', onClick)
     addEventListener('scroll', onScroll, { passive: true })
     addEventListener('keydown', onKey)
     mq.addEventListener('change', onMq)
     return () => {
-      removeEventListener('hashchange', onHash)
+      removeEventListener('popstate', onPop)
+      removeEventListener('click', onClick)
       removeEventListener('scroll', onScroll)
       removeEventListener('keydown', onKey)
       mq.removeEventListener('change', onMq)

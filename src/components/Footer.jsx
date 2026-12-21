@@ -11,19 +11,19 @@ export default function Footer() {
           <div>
             <h4>Company</h4>
             <ul>
-              <li><a href="#home">Home</a></li>
-              <li><a href="#about">About Us</a></li>
-              <li><a href="#legacy">Our Legacy</a></li>
-              <li><a href="#contact">Contact Us</a></li>
+              <li><a href="/">Home</a></li>
+              <li><a href="/about">About Us</a></li>
+              <li><a href="/legacy">Our Legacy</a></li>
+              <li><a href="/contact">Contact Us</a></li>
             </ul>
           </div>
           <div>
             <h4>Products</h4>
             <ul>
-              <li><a href="#products">Valve Protection Guards</a></li>
-              <li><a href="#products">Dome Type Caps</a></li>
-              <li><a href="#products">Cylinder Trolleys</a></li>
-              <li><a href="#brochure">Request a Brochure</a></li>
+              <li><a href="/products">Valve Protection Guards</a></li>
+              <li><a href="/products">Dome Type Caps</a></li>
+              <li><a href="/products">Cylinder Trolleys</a></li>
+              <li><a href="/brochure">Request a Brochure</a></li>
             </ul>
           </div>
           <div>

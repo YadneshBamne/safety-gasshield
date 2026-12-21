@@ -10,7 +10,7 @@ export default function ContactPage() {
             <a href="mailto:sales@standardgasshield.com">sales@standardgasshield.com</a><br />
             <a href="mailto:safetyguards@gmail.com">safetyguards@gmail.com</a>
           </p>
-          <a className="btn" href="#brochure">Request a brochure</a>
+          <a className="btn" href="/brochure">Request a brochure</a>
         </div>
         <div className="photo">Map or Linktree QR</div>
       </div></div>

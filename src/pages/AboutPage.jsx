@@ -10,7 +10,7 @@ export default function AboutPage() {
           <p>Today, as Standard Gasshield Pvt. Ltd., we are India’s leading supplier, under the leadership of Mr. Rajan Bhutani and Mr. Devanshu Bhutani.</p>
           <h3>Why choose us</h3>
           <p style={{ color: 'var(--mut)' }}>Reliable supply with consistent quality · Strict adherence to safety standards · Customised solutions for specific industry needs · Strong distribution network for timely delivery</p>
-          <a className="btn" href="#legacy" onClick={() => track('about_to_legacy')}>Read our legacy →</a>
+          <a className="btn" href="/legacy" onClick={() => track('about_to_legacy')}>Read our legacy →</a>
         </div>
         <div className="photo">Factory or team photo</div>
       </div></div>
