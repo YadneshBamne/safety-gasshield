@@ -1,64 +1,68 @@
-import React from 'react';
-import { Package, Shield, Settings, AlertCircle, TrendingUp } from 'lucide-react';
-import { RevealOnScroll } from './RevealOnScroll';
+import { useState } from 'react'
+import Icon from '../components/Icon'
+import { CATEGORIES, DOS, DONTS, track } from '../data'
+
+function BrochureForm() {
+  const [sent, setSent] = useState(false)
+  const [err, setErr] = useState('')
+
+  const submit = (e) => {
+    e.preventDefault()
+    const f = e.currentTarget
+    const bad = [...f.elements].some((i) => i.tagName === 'INPUT' && (!i.value.trim() || !i.checkValidity()))
+    setErr(bad ? 'Please fill in all four fields with valid details.' : '')
+    if (bad) return
+    // Production: POST name/email/phone/company to the CRM or sheet, then start the PDF download.
+    track('brochure_request', { form: 'brochure', company_provided: true })
+    f.reset()
+    setSent(true)
+  }
+
+  if (sent) {
+    return (
+      <div className="ok" style={{ display: 'block' }}>
+        <b>Thank you.</b> Your brochure download starts here.<br />
+        <span style={{ color: 'var(--mut)', fontSize: 13 }}>Link the final brochure PDF here in production.</span>
+      </div>
+    )
+  }
+  return (
+    <form onSubmit={submit} noValidate>
+      <input name="name" placeholder="Name *" aria-label="Name" required autoComplete="name" />
+      <input name="email" type="email" placeholder="Email *" aria-label="Email" required autoComplete="email" />
+      <input name="phone" type="tel" placeholder="Phone number *" aria-label="Phone number" required autoComplete="tel" />
+      <input name="company" placeholder="Company name *" aria-label="Company name" required autoComplete="organization" />
+      <div className="err" role="alert">{err}</div>
+      <button className="btn fill" type="submit">Download Brochure</button>
+    </form>
+  )
+}
 
 export default function ProductsPage() {
-  const categories = [
-    {
-      title: "Valve Protection Guards",
-      desc: "Parallel, Conical, DA, and Fire Safety variants designed for cylinder protection.",
-      icon: Shield
-    },
-    {
-      title: "Cylinder Caps",
-      desc: "Dome-type caps for impact protection and safe storage.",
-      icon: Package
-    },
-    {
-      title: "Handling Equipment",
-      desc: "Cylinder trolleys, pallets, and skids for safe transportation and logistics.",
-      icon: Settings
-    },
-    {
-      title: "Accessories",
-      desc: "Valves, regulators, hoses, connectors, and supporting components.",
-      icon: TrendingUp
-    },
-    {
-      title: "Value-Added Solutions",
-      desc: "Cryogenic products, pressure relief systems, and customized safety components.",
-      icon: AlertCircle
-    }
-  ];
-
   return (
-    <div className="pt-20">
-      <section className="bg-black py-24 text-center border-b border-[#E63630]/20">
-        <RevealOnScroll>
-          <h1 className="text-5xl md:text-7xl font-primary italic font-medium text-white mb-6 max-w-5xl mx-auto">
-            Complete Range of <span className="text-[#E63630]">Gas Safety Solutions</span>
-          </h1>
-          <p className="text-white/80 text-xl font-secondary font-medium mt-6">
-            Designed for high-pressure environments. Built for durability. Engineered for safety.
-          </p>
-        </RevealOnScroll>
-      </section>
-
-      <section className="py-24 bg-white">
-        <div className="max-w-7xl mx-auto px-6 lg:px-8">
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {categories.map((cat, idx) => (
-              <RevealOnScroll key={idx} delay={`delay-${(idx % 3) * 100}`}>
-                <div className="bg-[#f4f4f5] border border-gray-200 p-8 rounded-xl h-full flex flex-col hover:border-[#E63630] hover:shadow-2xl transition-all hover:-translate-y-1">
-                  <cat.icon className="w-12 h-12 text-[#E63630] mb-6" />
-                  <h3 className="text-2xl font-primary italic font-medium text-black mb-4">{cat.title}</h3>
-                  <p className="text-[#111] font-secondary font-medium leading-relaxed">{cat.desc}</p>
-                </div>
-              </RevealOnScroll>
-            ))}
-          </div>
+    <section className="v on">
+      <div className="sec"><div className="w">
+        <h2>Products</h2>
+        <p className="sub">Seven categories. Full specifications are in our brochure.</p>
+        <div className="cat">
+          {CATEGORIES.map(([ic, h, p]) => (
+            <div className="card" key={h}><Icon id={ic} /><div><h3>{h}</h3><p>{p}</p></div></div>
+          ))}
         </div>
-      </section>
-    </div>
-  );
+      </div></div>
+      <div className="sec alt" id="brochure"><div className="w">
+        <h2>Request a Brochure</h2>
+        <p className="sub">Fill in your details and the download starts right away.</p>
+        <BrochureForm />
+      </div></div>
+      <div className="sec"><div className="w">
+        <h2>Safety First: Do’s &amp; Don’ts</h2>
+        <p className="sub">Treat every cylinder with respect. It is a sleeping giant.</p>
+        <div className="dd">
+          <div className="card do"><h3>Do’s</h3><ul>{DOS.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          <div className="card dont"><h3>Don’ts</h3><ul>{DONTS.map((t) => <li key={t}>{t}</li>)}</ul></div>
+        </div>
+      </div></div>
+    </section>
+  )
 }
