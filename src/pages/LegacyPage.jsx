@@ -4,7 +4,7 @@ export default function LegacyPage() {
   return (
     <section className="v on">
       <div className="sec"><div className="w split">
-        <div className="photo">Photo of Shri I.G. Bhutani<br />(from the catalogue)</div>
+        <div className="photo has-img"><img src="/shri-indrajeet-bhutani.jpg" alt="Shri Indrajeet Bhutani, founder of Standard Engineers" /></div>
         <div>
           <h2>In Honour of Shri Indrajeet Bhutani</h2>
           <p style={{ fontStyle: 'italic', color: 'var(--red)' }}>Service of the nation, since 1967.</p>

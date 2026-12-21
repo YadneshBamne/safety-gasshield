@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import Icon from '../components/Icon'
-import { CATEGORIES, DOS, DONTS, track } from '../data'
+import { BROCHURE_URL, CATEGORIES, DOS, DONTS, track } from '../data'
 
 function BrochureForm() {
   const [sent, setSent] = useState(false)
@@ -16,13 +16,18 @@ function BrochureForm() {
     track('brochure_request', { form: 'brochure', company_provided: true })
     f.reset()
     setSent(true)
+    // Start the download right away; the button below repeats it if the browser blocks this.
+    const a = document.createElement('a')
+    a.href = BROCHURE_URL
+    a.download = 'Standard-Gasshield-Brochure.pdf'
+    a.click()
   }
 
   if (sent) {
     return (
       <div className="ok" style={{ display: 'block' }}>
-        <b>Thank you.</b> Your brochure download starts here.<br />
-        <span style={{ color: 'var(--mut)', fontSize: 13 }}>Link the final brochure PDF here in production.</span>
+        <b>Thank you.</b> Your brochure is downloading.<br />
+        <a className="btn fill" style={{ marginTop: 16 }} href={BROCHURE_URL} download="Standard-Gasshield-Brochure.pdf" onClick={() => track('brochure_download_click')}>Download Brochure (PDF)</a>
       </div>
     )
   }

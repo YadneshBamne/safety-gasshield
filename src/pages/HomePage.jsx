@@ -1,5 +1,5 @@
 import Icon from '../components/Icon'
-import { HOME_CARDS, track } from '../data'
+import { CLIENTS, HOME_CARDS, track } from '../data'
 
 export default function HomePage() {
   return (
@@ -28,8 +28,10 @@ export default function HomePage() {
       </div></div>
       <div className="sec alt"><div className="w">
         <h2>Key Clientele</h2>
-        <p className="sub">Add 8–12 client logos here (with permission), as competitors such as PTR Group do.</p>
-        <div className="logos">{[...Array(6)].map((_, i) => <div key={i}>Client logo</div>)}</div>
+        <p className="sub">Leading gas companies across India trust Standard Gasshield.</p>
+        <div className="logos">
+          {CLIENTS.map((c) => <div key={c.name}><img src={c.src} alt={c.name} loading="lazy" /></div>)}
+        </div>
       </div></div>
     </section>
   )

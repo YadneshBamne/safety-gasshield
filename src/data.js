@@ -41,3 +41,10 @@ export const TIMELINE = [
   ['YEAR TBC', 'ISO 45001:2018, TÜV NORD', 'Occupational health and safety certification.'],
   ['YEAR TBC', 'Standard Gasshield Pvt. Ltd.', 'Same promise, new identity: a stronger shield.'],
 ]
+
+export const BROCHURE_URL = '/Standard-Gasshield-Brochure.pdf'
+
+export const CLIENTS = [
+  'Bhoruka SOL Group', 'Air Liquide', 'Advanced Welding', 'EKC', 'Mysore Ammonia', 'Madhuraj Industrial Gases',
+  'Airlife Gases', 'Peenya Industrial Gases', 'INOX Air Products', 'Linde', 'SICGIL',
+].map((name, i) => ({ name, src: `/clients/${String(i + 1).padStart(2, '0')}.png` }))
