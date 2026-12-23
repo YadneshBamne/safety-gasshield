@@ -1,35 +1,28 @@
-import Icon from '../components/Icon'
-import BrochureForm from '../components/BrochureForm'
+import Art from '../components/Art'
+import Cta from '../components/Cta'
+import PageHero from '../components/PageHero'
+import Split from '../components/Split'
 import { CATEGORIES, DOS, DONTS } from '../data'
 
 export default function ProductsPage() {
   return (
-    <section className="v">
-      <div className="phero"><div className="gridlines" /><div className="w">
-        <span className="eyebrow">Products</span>
-        <h1>Seven categories of cylinder safety.</h1>
-        <p className="lede">Full specifications are in our brochure.</p>
-      </div></div>
-      <div className="sec"><div className="w">
-        <div className="cards">
-          {CATEGORIES.map(([ic, h, p]) => <div className="cardx" key={h}><Icon id={ic} /><h3>{h}</h3><p>{p}</p></div>)}
+    <>
+      <PageHero label="Products" title="Seven Categories of Cylinder Safety.">Full specifications are in our brochure.</PageHero>
+      <section className="sec"><div className="gap"><div className="w">
+        <div className="pgrid">
+          {CATEGORIES.map(([ic, h, p]) => (
+            <div className="eq" key={h}><div className="img"><Art id={ic} /></div><div className="txt"><h3>{h}</h3><p>{p}</p></div></div>
+          ))}
         </div>
-      </div></div>
-      <div className="sec cta-sec" id="brochure"><div className="w two">
-        <div>
-          <span className="eyebrow">Brochure</span>
-          <h2>Request a brochure.</h2>
-          <p className="lede" style={{ marginTop: 20 }}>Fill in your details and the download starts right away.</p>
-        </div>
-        <BrochureForm />
-      </div></div>
-      <div className="sec"><div className="w">
-        <div className="head"><div><span className="eyebrow">Safety first</span><h2>Do’s &amp; Don’ts.</h2><p className="lede">Treat every cylinder with respect. It is a sleeping giant.</p></div></div>
+      </div></div></section>
+      <Cta id="brochure" />
+      <section className="sec"><div className="gap"><div className="w"><div className="wrap">
+        <div className="shead"><div className="tw"><Split className="lg" text="Safety First: Do’s & Don’ts" /><div className="label">Treat every cylinder with respect</div></div></div>
         <div className="dd">
-          <div className="cardx do"><h3>Do’s</h3><ul>{DOS.map((t) => <li key={t}>{t}</li>)}</ul></div>
-          <div className="cardx dont"><h3>Don’ts</h3><ul>{DONTS.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          <div className="dcard do"><h3>Do’s</h3><ul>{DOS.map((t) => <li key={t}>{t}</li>)}</ul></div>
+          <div className="dcard dont"><h3>Don’ts</h3><ul>{DONTS.map((t) => <li key={t}>{t}</li>)}</ul></div>
         </div>
-      </div></div>
-    </section>
+      </div></div></div></section>
+    </>
   )
 }

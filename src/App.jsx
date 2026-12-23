@@ -10,7 +10,7 @@ import ContactPage from './pages/ContactPage'
 import { VIEWS, track } from './data'
 
 const PAGES = { home: HomePage, about: AboutPage, legacy: LegacyPage, products: ProductsPage, contact: ContactPage }
-const REVEAL = '.sec .head,.pcard,.row,.logos,.ind,.step,.diff>div,.cardx,.feat,.photo,.tl>div,.two>div,.form,.ok'
+const REVEAL = '.shead,.eq,.about-bottom,.lgrid,.dcard,.bcard,.contact-content,.fcard,.ok,.tli,.ind-top,.split-head,.center-head,.big-photo,.clist'
 
 // "/brochure" is an anchor inside the products page, not a page of its own.
 const readPath = () => {
@@ -22,7 +22,6 @@ const readPath = () => {
 export default function App() {
   const [{ view, anchor }, setRoute] = useState(readPath)
   const [menuOpen, setMenuOpen] = useState(false)
-  const [scrolled, setScrolled] = useState(false)
 
   useEffect(() => {
     const onPop = () => { setRoute(readPath()); setMenuOpen(false) }
@@ -35,25 +34,22 @@ export default function App() {
       if (href !== location.pathname) history.pushState({}, '', href)
       onPop()
     }
-    const onScroll = () => setScrolled(window.scrollY > 8)
     const onKey = (e) => e.key === 'Escape' && setMenuOpen(false)
     const mq = matchMedia('(min-width:900px)')
     const onMq = (m) => m.matches && setMenuOpen(false)
     addEventListener('popstate', onPop)
     addEventListener('click', onClick)
-    addEventListener('scroll', onScroll, { passive: true })
     addEventListener('keydown', onKey)
     mq.addEventListener('change', onMq)
     return () => {
       removeEventListener('popstate', onPop)
       removeEventListener('click', onClick)
-      removeEventListener('scroll', onScroll)
       removeEventListener('keydown', onKey)
       mq.removeEventListener('change', onMq)
     }
   }, [])
 
-  useEffect(() => { document.documentElement.classList.toggle('menu-open', menuOpen) }, [menuOpen])
+  useEffect(() => { document.documentElement.classList.toggle('mega-open', menuOpen) }, [menuOpen])
 
   // Scroll position, analytics and scroll-reveal on every page change.
   useEffect(() => {
@@ -76,8 +72,8 @@ export default function App() {
   return (
     <>
       <Sprite />
-      <Header view={view} menuOpen={menuOpen} setMenuOpen={setMenuOpen} scrolled={scrolled} />
-      <Page key={view} />
+      <Header view={view} menuOpen={menuOpen} setMenuOpen={setMenuOpen} />
+      <main key={view}><Page /></main>
       <Footer />
     </>
   )
