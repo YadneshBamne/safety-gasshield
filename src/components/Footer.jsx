@@ -1,42 +1,35 @@
 export default function Footer() {
   return (
     <footer>
-      <div className="w">
-        <div className="fgrid">
+      <div className="w"><div className="fwrap">
+        <div className="ftop">
           <div className="fbrand">
-            <b>Standard Gasshield Pvt. Ltd.</b>
-            <p>Ensuring Safety. Engineering Trust. Cylinder handling equipment and gas safety solutions since 1967.</p>
-            <div className="fcert"><span>ISO 9001:2015</span><span>ISO 45001:2018</span><span>TÜV NORD</span></div>
+            <a className="logo" href="/"><img src="/logo-mark.png" alt="" /><span>Standard Gasshield</span></a>
+            <p>Standard Gasshield brings cylinder handling expertise, in-house manufacturing and dependable supply together to help gas industry operations stay safe.</p>
           </div>
-          <div>
-            <h4>Company</h4>
-            <ul>
-              <li><a href="/">Home</a></li>
-              <li><a href="/about">About Us</a></li>
-              <li><a href="/legacy">Our Legacy</a></li>
-              <li><a href="/contact">Contact Us</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Products</h4>
-            <ul>
-              <li><a href="/products">Valve Protection Guards</a></li>
-              <li><a href="/products">Dome Type Caps</a></li>
-              <li><a href="/products">Cylinder Trolleys</a></li>
-              <li><a href="/brochure">Request a Brochure</a></li>
-            </ul>
-          </div>
-          <div>
-            <h4>Contact</h4>
-            <ul>
-              <li>13, Mahalaxmi Industrial Estate, Iyava Gaon, Taluka Sanand, Ahmedabad-382170</li>
-              <li><a href="tel:+919824047764">+91 98240 47764</a> · <a href="tel:+919824980239">+91 98249 80239</a></li>
-              <li><a href="mailto:sales@standardgasshield.com">sales@standardgasshield.com</a></li>
-            </ul>
+          <div className="flinks">
+            <div className="fcol">
+              <div className="label">Pages</div>
+              <ul><li><a href="/">Home</a></li><li><a href="/about">About Us</a></li><li><a href="/legacy">Our Legacy</a></li><li><a href="/products">Products</a></li><li><a href="/contact">Contact Us</a></li></ul>
+            </div>
+            <div className="fcol">
+              <div className="label">Products</div>
+              <ul><li><a href="/products">Valve Guards</a></li><li><a href="/products">Dome Type Caps</a></li><li><a href="/products">Trolleys</a></li><li><a href="/brochure">Brochure</a></li></ul>
+            </div>
+            <div className="fcol">
+              <div className="label">Contact</div>
+              <div className="fcont">
+                <div><span className="cat">Email</span><a href="mailto:sales@standardgasshield.com">sales@standardgasshield.com</a></div>
+                <div><span className="cat">Phone</span><a href="tel:+919824047764">+91 98240 47764</a></div>
+              </div>
+            </div>
           </div>
         </div>
-        <div className="fbot"><span>© 2026 Standard Gasshield Pvt. Ltd. All rights reserved.</span><span>www.standardgasshield.com</span></div>
-      </div>
+        <div className="fbottom">
+          <div className="fword" aria-hidden="true">Standard Gasshield</div>
+          <div className="fb"><p>© Standard Gasshield Pvt. Ltd. All rights reserved.</p><div><span>ISO 9001:2015</span><span>ISO 45001:2018</span><span>TÜV NORD</span></div></div>
+        </div>
+      </div></div>
     </footer>
   )
 }

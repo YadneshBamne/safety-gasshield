@@ -48,3 +48,35 @@ export const CLIENTS = [
   'Bhoruka SOL Group', 'Air Liquide', 'Advanced Welding', 'EKC', 'Mysore Ammonia', 'Madhuraj Industrial Gases',
   'Airlife Gases', 'Peenya Industrial Gases', 'INOX Air Products', 'Linde', 'SICGIL',
 ].map((name, i) => ({ name, src: `/clients/${String(i + 1).padStart(2, '0')}.png` }))
+
+export const CAPABILITIES = [
+  ['01//', 'Fabrication stage', 'CNC Turning', 'Precision-turned components that hold dimensions across every batch of guards and caps.', ['Valve guards', 'Dome caps', 'Spindles & rings'], 'i-tool'],
+  ['02//', 'Assembly stage', 'MIG Welding & Automation', 'Welded trolleys, pallets and skids built to specification, with automation for consistent joints.', ['Trolleys', 'Pallets & skids', 'Hydrogen cylinder skids'], 'i-cart'],
+  ['03//', 'Finishing stage', 'Powder Coating', 'Durable powder-coated finishes that protect equipment through handling, storage and transit.', ['Color-coded finishes', 'Corrosion resistance'], 'i-dome'],
+  ['04//', 'Quality stage', 'Certified Quality', 'ISO 9001:2015 and ISO 45001:2018, independently certified by TÜV NORD.', ['ISO 9001:2015', 'ISO 45001:2018', 'TÜV NORD'], 'i-shield'],
+]
+
+export const INDUSTRIES = [
+  ['Industrial Gases', 'Guards, caps and handling equipment for gas producers and fillers who move high-pressure cylinders every day.', 'i-gas'],
+  ['Refrigerant & Specialty', 'Protection for refrigerant, specialty and mixed gas cylinders across plants and distribution.', 'i-plus'],
+  ['Fire Safety', 'Valve protection and handling equipment for fire safety cylinders.', 'i-shield'],
+  ['Cylinder Testing', 'Testing rings, valves and accessories used in cylinder testing plants.', 'i-tool'],
+]
+
+export const STEPS = [
+  ['Enquire', 'Tell us what you need', 'Share your cylinder type, quantity and application. Our team responds with the right product range.', ['Cylinder type', 'Quantity', 'Application']],
+  ['Specify', 'Confirm the specification', 'We match sizes, threads and finishes, including custom dimensions where needed.', ['Sizes & threads', 'Finishes', 'Custom dimensions']],
+  ['Manufacture', 'Built in our own plant', 'Turned, welded and powder-coated at our Sanand, Ahmedabad facility.', ['CNC turning', 'MIG welding', 'Powder coating']],
+  ['Deliver', 'Supplied across India', 'A strong distribution network keeps supply on time for plants and distributors.', ['Nationwide supply', 'Timely delivery']],
+]
+
+export const DIFFS = [
+  ['Quality you can count on', 'Every product is made in-house, so quality, dimensions and finish stay consistent.', 'i-factory'],
+  ['Safety is our language', 'Designed to BIS and international safety standards, with guidance on safe cylinder handling.', 'i-shield'],
+  ['A legacy of trust', 'Over five decades of unbroken service to the Indian gas industry.', 'i-stack'],
+  ['Certified excellence', 'ISO 9001:2015 and ISO 45001:2018, independently verified by TÜV NORD.', 'i-award'],
+  ['Customised solutions', 'Custom skids, pallets and non-standard guard dimensions, made to your specification.', 'i-tool'],
+  ['Nationwide reach', 'A strong distribution network for timely delivery to gas companies and distributors.', 'i-globe'],
+]
+
+export const MENU = [['home', 'Home'], ['about', 'About Us'], ['legacy', 'Our Legacy'], ['products', 'Products'], ['contact', 'Contact Us']]

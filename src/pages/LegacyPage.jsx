@@ -1,23 +1,32 @@
+import Cta from '../components/Cta'
+import PageHero from '../components/PageHero'
+import Split from '../components/Split'
 import { TIMELINE } from '../data'
 
 export default function LegacyPage() {
   return (
-    <section className="v on">
-      <div className="sec"><div className="w split">
-        <div className="photo has-img"><img src="/shri-indrajeet-bhutani.jpg" alt="Shri Indrajeet Bhutani, founder of Standard Engineers" /></div>
-        <div>
-          <h2>In Honour of Shri Indrajeet Bhutani</h2>
-          <p style={{ fontStyle: 'italic', color: 'var(--red)' }}>Service of the nation, since 1967.</p>
-          <p>Shri I.G. Bhutani founded Standard Engineers in Ahmedabad in 1967, pioneering Valve Guards and Caps at a time when such protection was hard to find. His legacy lives in every product that leaves our factory floor.</p>
+    <>
+      <PageHero label="Our legacy" title="Service of the Nation, Since 1967." />
+      <section className="sec"><div className="gap"><div className="w"><div className="wrap">
+        <div className="about-top">
+          <div className="label">In honour of</div>
+          <div className="about-content">
+            <Split text="Shri Indrajeet Bhutani." />
+            <div className="about-txt">
+              <p className="strong">Pioneering protection when it was hard to find.</p>
+              <p>Shri I.G. Bhutani founded Standard Engineers in Ahmedabad in 1967, pioneering Valve Guards and Caps at a time when such protection was hard to find. His legacy lives in every product that leaves our factory floor.</p>
+            </div>
+          </div>
         </div>
-      </div></div>
-      <div className="sec alt"><div className="w">
-        <h2>Timeline of Legacy</h2>
-        <p className="sub">Years to be confirmed by management. Each entry also needs a photo where possible.</p>
+        <div className="big-photo"><img src="/shri-indrajeet-bhutani.jpg" alt="Shri Indrajeet Bhutani, founder of Standard Engineers" /></div>
+      </div></div></div></section>
+      <section className="sec onyx"><div className="gap"><div className="w"><div className="wrap">
+        <div className="shead"><div className="tw"><Split className="lg" text="Timeline of Legacy" /><div className="label">Years to be confirmed</div></div></div>
         <div className="tl">
-          {TIMELINE.map(([y, h, p]) => <div key={h}><b>{y}</b><h3>{h}</h3><p>{p}</p></div>)}
+          {TIMELINE.map(([y, h, p]) => <div className="tli" key={h}><div className="y cat">{y}</div><div><h3>{h}</h3><p>{p}</p></div></div>)}
         </div>
-      </div></div>
-    </section>
+      </div></div></div></section>
+      <Cta />
+    </>
   )
 }
