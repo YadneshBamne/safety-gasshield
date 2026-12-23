@@ -91,8 +91,6 @@ main{animation:viewin .5s var(--ease)}
 .hero-area{position:relative;min-height:100vh;min-height:max(100vh,720px);display:grid;overflow:hidden;background:#050403}
 .hero-bg{position:absolute;inset:0;background:radial-gradient(ellipse 60% 50% at 72% 42%,rgba(209,63,0,.38),transparent 65%),radial-gradient(ellipse 50% 60% at 15% 100%,rgba(209,63,0,.18),transparent 60%),linear-gradient(180deg,#0a0807,#000);animation:glow 9s ease-in-out infinite alternate}
 @keyframes glow{from{filter:brightness(.9)}to{filter:brightness(1.25)}}
-.hero-art{position:absolute;right:6%;top:50%;width:min(46vw,620px);aspect-ratio:1;transform:translateY(-52%);color:#dfe5e4;--sw:.2;opacity:.85;pointer-events:none}
-.hero-art svg{width:100%;height:100%;stroke-dasharray:120;animation:draw 7s ease-in-out infinite alternate}
 .hero-overlay{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.1) 40%,rgba(0,0,0,.75))}
 .hero-lines{position:absolute;inset:0;pointer-events:none}
 .hero-lines .w,.hero-lines .col{height:100%}
@@ -120,7 +118,6 @@ main{animation:viewin .5s var(--ease)}
 .art:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 120%,rgba(209,63,0,.3),transparent 62%)}
 .art svg{position:relative;z-index:1;width:56%;height:72%;color:#dfe5e4;--sw:.34;stroke-dasharray:90;animation:draw 6s ease-in-out infinite alternate;transition:transform .8s var(--ease)}
 @keyframes draw{from{stroke-dashoffset:90}to{stroke-dashoffset:0}}
-.hero-art svg{stroke-dasharray:90}
 
 /* split text reveal (per-letter rise) */
 .js .split .wd{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.12em;margin-bottom:-.12em}
@@ -364,8 +361,7 @@ footer{background:var(--onyx);border-top:1px solid var(--line);padding:140px 0 6
   .logo span{display:none}
   .hero-left{padding:36px 0 24px}
   .hero-btns{flex-direction:column}.hero-btns .pbtn{width:100%}.hero-content{max-width:none}
-  .hero-art{width:90vw;right:-10%;top:34%;opacity:.45}
-  .about-txt{grid-template-columns:1fr;gap:16px}
+    .about-txt{grid-template-columns:1fr;gap:16px}
   .about-left{flex-direction:column;align-items:flex-start}.about-small{display:none}
   .about-large{height:420px}.about-panel{position:relative;right:0;width:100%;margin-top:-1px;border-top:1px solid var(--line)}.about-strip{display:none}
   .about-large{height:auto;display:flex;flex-direction:column}.about-large img{height:360px}

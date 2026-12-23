@@ -101,7 +101,6 @@ export default function HomePage() {
     <>
       <div className="hero-area">
         <div className="hero-bg" />
-        <div className="hero-art"><svg><use href="#i-gas" /></svg></div>
         <div className="hero-overlay" />
         <div className="hero-lines"><div className="w"><div className="col"><i /><i /><i /><i /><i /></div></div></div>
         <div className="hero"><div className="w"><div className="hero-left">
