@@ -1,4 +1,4 @@
-const P = { fill: 'none', stroke: 'currentColor', strokeWidth: 1.6 }
+const P = { fill: 'none', stroke: 'currentColor', style: { strokeWidth: 'var(--sw,1.6)' } }
 export default function Sprite() {
   return (
     <svg width="0" height="0" style={{ position: 'absolute' }} aria-hidden="true">

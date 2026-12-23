@@ -10,7 +10,7 @@ import ContactPage from './pages/ContactPage'
 import { VIEWS, track } from './data'
 
 const PAGES = { home: HomePage, about: AboutPage, legacy: LegacyPage, products: ProductsPage, contact: ContactPage }
-const REVEAL = '.sec h2,.sec .sub,.grid>*,.cat>*,.dd>*,.logos>*,.tl>*,.photo,.split>div:not(.photo)>:not(h2),form,.ok'
+const REVEAL = '.sec .head,.pcard,.row,.logos,.ind,.step,.diff>div,.cardx,.feat,.photo,.tl>div,.two>div,.form,.ok'
 
 // "/brochure" is an anchor inside the products page, not a page of its own.
 const readPath = () => {
@@ -63,7 +63,7 @@ export default function App() {
 
     const io = new IntersectionObserver((es) => es.forEach((e) => {
       if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target) }
-    }), { threshold: 0.12, rootMargin: '0px 0px -4% 0px' })
+    }), { threshold: 0.1, rootMargin: '0px 0px -4% 0px' })
     document.querySelectorAll(REVEAL).forEach((el, i) => {
       el.classList.add('reveal')
       el.style.setProperty('--d', Math.min((i % 6) * 70, 350) + 'ms')
